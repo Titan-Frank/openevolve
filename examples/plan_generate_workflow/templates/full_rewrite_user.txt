@@ -1,0 +1,40 @@
+# Current Prompt-Pack Information
+- Fitness: {fitness_score}
+- Feature coordinates: {feature_coords}
+- Focus areas: {improvement_areas}
+
+{artifacts}
+
+# Evolution History
+{evolution_history}
+
+# Current Prompt Pack (JSON)
+```{language}
+{current_program}
+```
+
+# Task
+Rewrite the entire prompt pack JSON to improve lesson-plan generation quality and evaluator score.
+
+CRITICAL CONSTRAINTS:
+1. Output must be valid JSON object only.
+2. Keep EXACTLY these 4 keys (no rename/no extra keys):
+   - "outline_system_prompt"
+   - "outline_user_prompt"
+   - "expand_system_prompt"
+   - "expand_user_prompt"
+3. Preserve placeholders:
+   - outline_user_prompt must keep: {{topic}}, {{textbook}}
+   - expand_user_prompt must keep: {{topic}}, {{grade}}, {{learning_goals}}, {{key_points}}, {{phase_name}}, {{phase_steps}}, {{conversation_history}}
+4. Strengthen constraints for strict JSON output from downstream generation steps.
+5. Improve pedagogy coverage for memory/understanding/application/analysis/evaluation/personalization/values/creativity.
+
+Return only JSON:
+```json
+{{
+  "outline_system_prompt": "...",
+  "outline_user_prompt": "...",
+  "expand_system_prompt": "...",
+  "expand_user_prompt": "..."
+}}
+```

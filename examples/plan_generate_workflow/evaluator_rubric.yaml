@@ -1,0 +1,125 @@
+scoring:
+  pedagogy_eval_mode: "llm_only"
+
+llm_judge:
+  # Custom evaluator LLM endpoint/key
+  # export PLAN_EVAL_LLM_API_BASE="https://your-llm-endpoint/v1"
+  # export PLAN_EVAL_LLM_API_KEY="your-evaluator-key"
+  api_base: "https://eeb5kcocc9o8cjojkphogjmhebqhqpmg.openapi-qb-ai.sii.edu.cn/v1"
+  api_key: "2uuD5+89UvtRc4nCn5ZMjQyArLh37ndg3Q5fMeZl7p0="
+  model: "qwen3.5-35b"
+
+llm_scoring_standard:
+  anchors:
+    "1.0": "证据充分、设计系统、可执行性强，能显著促进学习目标达成"
+    "0.8": "整体较好，关键要素基本齐全，存在少量可改进点"
+    "0.6": "中等水平，部分要素到位但深度或连贯性不足"
+    "0.4": "较弱，只有零散体现，缺少系统设计"
+    "0.2": "很弱，几乎没有有效教学设计支撑"
+    "0.0": "完全缺失或与维度无关"
+  rules:
+    - "只依据提供的教案文本打分，不做无依据脑补"
+    - "同一维度需看'是否覆盖 + 是否有实施路径 + 是否可操作'"
+    - "只出现口号但无任务/活动/评价支撑时，分数不高于0.4"
+    - "出现明确环节、案例、评价标准与执行流程时可给0.8以上"
+    - "请使用0~1区间小数，建议保留两位"
+
+weights:
+  structure_bundle:
+    outline_structure_score: 0.375
+    expansion_detail_score: 0.375
+    robustness_score: 0.25
+  combined:
+    structure_weight: 0.4
+    pedagogy_weight: 0.6
+
+dimensions:
+  - name: memory
+    metric_name: memory_score
+    description: "记忆-知识完整性和逻辑性"
+    criteria:
+      - "是否覆盖高中数学课标核心概念、公式、定理等基础知识"
+      - "是否有基础知识的有效且仔细推导，而非仅给结论"
+      - "是否通过讲解/活动减少机械记忆，强调理解性记忆"
+      - "是否设计周期性回顾（如课前小测、阶段复盘）强化长期记忆"
+
+  - name: understanding_intuition
+    metric_name: understanding_intuition_score
+    description: "理解-概念阐释直观性"
+    criteria:
+      - "是否通过教师讲解清晰解释抽象概念内涵"
+      - "是否有实例或情境帮助学生建立直观理解"
+      - "是否使用图形、图像、几何表示或可视化手段"
+      - "是否设计演示/动画等方式帮助从抽象到具体"
+
+  - name: understanding_distinction
+    metric_name: understanding_distinction_score
+    description: "理解-本质区别辨析"
+    criteria:
+      - "是否引导学生对相近概念进行对比学习"
+      - "是否分析共同点与差异点，而非只罗列定义"
+      - "是否揭示概念本质差异与适用边界"
+      - "是否补充常见误区并进行对比纠偏"
+
+  - name: application_alignment
+    metric_name: application_alignment_score
+    description: "应用-例题与知识点匹配度"
+    criteria:
+      - "应用类例题是否紧扣当课知识点"
+      - "难度是否由易到难、逐步深入，而非单一难度"
+      - "是否有多类型题目而不是单一题型"
+      - "是否增加跨知识点的综合应用任务"
+
+  - name: analysis_decomposition
+    metric_name: analysis_decomposition_score
+    description: "分析-问题拆解引导性"
+    criteria:
+      - "是否引导把复杂问题拆解为多个子问题"
+      - "是否体现知识点逐级深入的分析路径"
+      - "是否通过稍复杂例题训练分析能力"
+      - "是否有分步追问或结构化分析提示"
+
+  - name: analysis_multi_method
+    metric_name: analysis_multi_method_score
+    description: "分析-多方法对比深度"
+    criteria:
+      - "是否体现一题多解，拓展学生思维"
+      - "是否比较不同解法的适用条件"
+      - "是否分析不同方法的优劣与效率"
+      - "是否引导学生做方法选择与反思"
+
+  - name: evaluation_assessment_design
+    metric_name: evaluation_assessment_design_score
+    description: "评价-任务设计合理性和标准明确性"
+    criteria:
+      - "是否兼有即时评价（形成性）与总结评价（结果性）"
+      - "评价标准是否清晰、可对照、可反思"
+      - "评价方式在不同课堂场景是否高效可行"
+      - "是否有反馈闭环促进后续改进"
+
+  - name: personalization_zpd
+    metric_name: personalization_zpd_score
+    description: "个性化-认知层级适配与最近发展区贴合度"
+    criteria:
+      - "是否适配学生当前认知水平与学情"
+      - "是否围绕现有水平到潜在发展水平设计阶梯任务"
+      - "是否有脚手架支持帮助能力跃升"
+      - "是否体现分层、差异化与个性化路径"
+
+  - name: values_dual_value
+    metric_name: values_dual_value_score
+    description: "价值观-学科价值与应用价值引导并存"
+    criteria:
+      - "是否体现严谨数学思维与逻辑表达"
+      - "是否有数学史/数学文化渗透提升学科素养"
+      - "是否通过经济/科技等真实问题呈现社会应用价值"
+      - "是否引导学生形成服务社会的意识"
+
+  - name: creativity_transfer
+    metric_name: creativity_transfer_score
+    description: "创造力-迁移与综合能力培养"
+    criteria:
+      - "是否引导将专题方法迁移到其他场景"
+      - "是否鼓励学生自主举例跨学科应用"
+      - "是否训练与其他知识点综合解决问题的能力"
+      - "是否设置非常规或开放式问题（可无标准答案）"

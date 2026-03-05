@@ -1,0 +1,52 @@
+# Configuration for plan-generate prompt-pack evolution
+
+max_iterations: 30
+checkpoint_interval: 5
+log_level: "INFO"
+
+# Prompt packs are evolved with full rewrite mode (not diff patches)
+diff_based_evolution: false
+language: "json"
+max_code_length: 20000
+
+llm:
+  api_base: "https://eeb5kcocc9o8cjojkphogjmhebqhqpmg.openapi-qb-ai.sii.edu.cn/v1"
+  api_key: "2uuD5+89UvtRc4nCn5ZMjQyArLh37ndg3Q5fMeZl7p0="
+  models:
+    - name: "qwen3.5-35b"
+      weight: 1.0
+  temperature: 0.7
+  max_tokens: 8000
+  timeout: 180
+  retries: 3
+
+prompt:
+  template_dir: "templates"
+  num_top_programs: 3
+  num_diverse_programs: 2
+  include_artifacts: true
+  system_message: |
+    You are an expert prompt engineer for Chinese high-school math lesson-plan generation.
+    Your task is to improve a JSON prompt pack used by a two-stage lesson planner:
+    1) generate outline JSON
+    2) expand each teaching phase into detailed JSON
+    Keep placeholders unchanged and improve clarity, constraints, and reliability.
+
+database:
+  population_size: 80
+  archive_size: 40
+  num_islands: 3
+  elite_selection_ratio: 0.15
+  exploration_ratio: 0.25
+  exploitation_ratio: 0.60
+  feature_dimensions: ["prompt_length", "constraint_density"]
+  feature_bins: 10
+  migration_interval: 10
+  migration_rate: 0.1
+
+evaluator:
+  timeout: 1800
+  max_retries: 2
+  parallel_evaluations: 1
+  cascade_evaluation: true
+  cascade_thresholds: [0.55]
