@@ -73,6 +73,15 @@ The evaluator returns these metrics (0-1 unless noted):
 - `evaluate_stage1`: quick screening (prefers structure rules, small generation workload).
 - `evaluate_stage2`: full scoring with LLM pedagogy review.
 - `evaluate`: alias of `evaluate_stage2`.
+- Evaluator now scores based on generated lesson plans; if no valid lesson is generated, pedagogy/quality scores fall back to `0.0`.
+
+## Generated Lesson Artifacts
+
+- Each evaluation run saves generated lessons to:
+  - `examples/plan_generate_workflow/openevolve_output/evaluated_lessons/<timestamp_stage_hash>/`
+- Saved files include:
+  - per-topic lesson JSON (`stage_topic.json`)
+  - `summary.json` with aggregate stats and metrics
 
 ## Rubric Config
 
