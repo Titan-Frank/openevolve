@@ -1,0 +1,31 @@
+# Current Skill Bundle Metrics
+{metrics}
+
+# Improvement Focus
+{improvement_areas}
+
+{artifacts}
+
+# Evolution History
+{evolution_history}
+
+# Current Skill Bundle
+{current_program}
+
+# Task
+Rewrite the YAML skill bundle so the downstream profile generator becomes better at selecting the right skills for each task.
+
+Hard constraints:
+1. Return only valid YAML.
+2. Preserve the top-level structure and every skill name exactly.
+3. Keep the same number of skills.
+4. Keep every `markdown` field as a full SKILL.md document with front matter.
+5. Do not add tools, prompts, or unrelated metadata outside the bundle.
+
+Optimization goals:
+- Make each skill easier to route from noisy task descriptions.
+- Clarify scope boundaries so similar skills are less likely to be confused.
+- Strengthen discriminative trigger phrases, exclusions, and output expectations.
+- Add concise examples only when they improve routing or downstream profile generation.
+
+Provide ONLY the full new YAML bundle:

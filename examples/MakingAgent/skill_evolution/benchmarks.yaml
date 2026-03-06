@@ -1,0 +1,72 @@
+stage1:
+  - id: narrative_only
+    task: |
+      我想构建一个面向小学生的作文批改 Agent，重点用于批改“写一件难忘的事”“第一次做某事”这类记叙文。
+      希望它先鼓励学生，再指出记叙六要素、细节描写和结构安排上的问题，并给出改写示例。
+    expected_skills:
+      - 小学记叙文批改
+    expected_name_keywords:
+      - 记叙文
+      - 批改
+    expected_details_keywords:
+      - 六要素
+      - 修改建议
+      - 鼓励
+
+  - id: expository_only
+    task: |
+      我需要一个帮助小学生修改说明文的 Agent，常见任务是介绍一种动物、植物或物品。
+      这个 Agent 要关注说明对象是否明确、说明顺序是否合理、有没有用到举例子和列数字等说明方法。
+    expected_skills:
+      - 小学说明文批改
+    expected_name_keywords:
+      - 说明文
+      - 批改
+    expected_details_keywords:
+      - 说明对象
+      - 说明方法
+      - 输出格式
+
+stage2:
+  - id: general_composition
+    task: |
+      请帮我生成一个“小学作文批改”智能体 profile，它需要覆盖记叙文和说明文两种常见作文类型。
+      输出风格要温和、鼓励，适合给小学生看。
+    expected_skills:
+      - 小学记叙文批改
+      - 小学说明文批改
+    expected_name_keywords:
+      - 作文
+      - 批改
+    expected_details_keywords:
+      - 角色定位
+      - 输出格式
+      - 修改建议
+
+  - id: picture_writing
+    task: |
+      我想做一个适合小学低年级的看图写话批改助手。
+      它要重点看事情经过有没有写清楚、人物动作和心理活动有没有写具体，并给孩子温和的鼓励。
+    expected_skills:
+      - 小学记叙文批改
+    expected_name_keywords:
+      - 记叙文
+      - 批改
+    expected_details_keywords:
+      - 人物描写
+      - 鼓励
+      - 输出格式
+
+  - id: panda_exposition
+    task: |
+      帮我生成一个用于批改“小学生介绍大熊猫”的说明文 Agent。
+      它需要检查结构是否清晰，是否恰当地运用了举例子、列数字、作比较等说明方法。
+    expected_skills:
+      - 小学说明文批改
+    expected_name_keywords:
+      - 说明文
+      - 批改
+    expected_details_keywords:
+      - 结构
+      - 说明方法
+      - 修改建议

@@ -11,9 +11,10 @@ language: "text"
 
 # LLM Configuration for Qwen3-8B via OpenRouter
 llm:
-  api_base: "https://openrouter.ai/api/v1"
+  api_base: "https://eeb5kcocc9o8cjojkphogjmhebqhqpmg.openapi-qb-ai.sii.edu.cn/v1"
+  api_key: "2uuD5+89UvtRc4nCn5ZMjQyArLh37ndg3Q5fMeZl7p0="
   models:
-    - name: "qwen/qwen3-8b"
+    - name: "qwen3.5-35b"
       weight: 1.0
   
   temperature: 0.8  # Higher temperature for creative evolution

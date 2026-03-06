@@ -9,7 +9,13 @@ import os
 import time
 from openai import OpenAI
 from tqdm import tqdm
-from datasets import load_dataset
+try:
+    from datasets import load_dataset
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError(
+        "Missing dependency 'datasets'. Install example dependencies with: "
+        "`python -m pip install -r examples/llm_prompt_optimization/requirements.txt`"
+    ) from exc
 
 # Read config.yaml to get model settings
 with open(os.path.join(os.path.dirname(__file__), "config.yaml"), "r") as f:

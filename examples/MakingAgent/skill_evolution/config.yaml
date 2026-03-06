@@ -1,0 +1,67 @@
+max_iterations: 40
+checkpoint_interval: 5
+log_level: "INFO"
+diff_based_evolution: false
+max_code_length: 24000
+language: "text"
+
+llm:
+  api_base: "https://jbchce9agh8bc9ppheakqqgjemqegab9.openapi-qb-ai.sii.edu.cn/v1"
+  api_key: "lS3J49E+sd7gRJ15LB7VOpocXCGJFZQof5xJPUc4VK8="
+  models:
+    - name: "Kimi-K2.5"
+      weight: 1.0
+  temperature: 0.6
+  max_tokens: 12000
+  timeout: 180
+  retries: 3
+
+prompt:
+  template_dir: "templates"
+  num_top_programs: 3
+  num_diverse_programs: 2
+  include_artifacts: true
+  system_message: |
+    You are optimizing a YAML skill bundle used to construct OpenCode agents.
+
+    Each candidate program is a YAML document with a top-level `skills` list. Every skill entry contains:
+    - `name`
+    - `description`
+    - `markdown`
+
+    Your job is to improve the skill definitions so that a downstream model can more reliably:
+    1. infer which skills are relevant for a task,
+    2. generate a high-quality profile JSON,
+    3. avoid over-selecting irrelevant skills.
+
+    Hard constraints:
+    - Return only valid YAML.
+    - Preserve the existing skill names exactly.
+    - Keep the same number of skills.
+    - Keep the file focused on skill quality; do not add unrelated metadata.
+    - Do not remove front matter from any `markdown` field.
+
+    Strong preferences:
+    - Make each skill more discriminative, not just longer.
+    - Clarify scope, trigger phrases, exclusions, expected workflow, and output format.
+    - Provide short concrete examples when they help routing.
+    - Reduce overlap between neighboring skills unless overlap is intentional.
+
+database:
+  population_size: 400
+  archive_size: 60
+  num_islands: 4
+  feature_dimensions: ["avg_skill_length", "format_completeness"]
+  feature_bins: 10
+  elite_selection_ratio: 0.1
+  exploration_ratio: 0.35
+  exploitation_ratio: 0.55
+  migration_interval: 8
+  migration_rate: 0.1
+
+evaluator:
+  timeout: 1800
+  max_retries: 2
+  parallel_evaluations: 2
+  cascade_evaluation: true
+  cascade_thresholds: [0.68]
